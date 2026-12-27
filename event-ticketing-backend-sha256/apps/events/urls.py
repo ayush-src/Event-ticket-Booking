@@ -1,0 +1,123 @@
+from django.urls import path
+
+from apps.events.views import (
+    AdminEventCategoryListCreateView,
+    EventCategoryListView,
+    EventDetailView,
+    EventListView,
+    EventAvailabilityView,
+    EventSeatMapView,
+    EventSeatSuggestionsView,
+    OrganiserEventSeatListView,
+    OrganiserEventCategoryListView,
+    OrganiserEventActionView,
+    OrganiserEventCancelView,
+    OrganiserEventDetailView,
+    OrganiserEventListCreateView,
+    OrganiserEventPostponeView,
+    OrganiserEventSeatUpdateView,
+    OrganiserEventStaffDeleteView,
+    OrganiserEventStaffListCreateView,
+    OrganiserStaffLookupView,
+    OrganiserGenerateEventSeatsView,
+    OrganiserTicketCategoryDetailView,
+    OrganiserTicketCategoryListCreateView,
+    RecommendedEventListView,
+)
+
+urlpatterns = [
+    path("event-categories/", EventCategoryListView.as_view(), name="event-categories"),
+    path(
+        "admin/event-categories/",
+        AdminEventCategoryListCreateView.as_view(),
+        name="admin-event-categories",
+    ),
+    path(
+        "organiser/event-categories/",
+        OrganiserEventCategoryListView.as_view(),
+        name="organiser-event-categories",
+    ),
+    path("events/recommended/", RecommendedEventListView.as_view(), name="event-recommended"),
+    path(
+        "events/<int:event_id>/seats/suggestions/",
+        EventSeatSuggestionsView.as_view(),
+        name="event-seat-suggestions",
+    ),
+    path(
+        "events/<int:event_id>/seats/",
+        EventSeatMapView.as_view(),
+        name="event-seat-map",
+    ),
+    path(
+        "events/<int:event_id>/availability/",
+        EventAvailabilityView.as_view(),
+        name="event-availability",
+    ),
+    path("events/", EventListView.as_view(), name="event-list"),
+    path("events/<int:pk>/", EventDetailView.as_view(), name="event-detail"),
+    path(
+        "organiser/events/",
+        OrganiserEventListCreateView.as_view(),
+        name="organiser-event-list",
+    ),
+    path(
+        "organiser/events/<int:pk>/publish/",
+        OrganiserEventActionView.as_view(),
+        name="organiser-event-publish",
+    ),
+    path(
+        "organiser/events/<int:pk>/postpone/",
+        OrganiserEventPostponeView.as_view(),
+        name="organiser-event-postpone",
+    ),
+    path(
+        "organiser/events/<int:pk>/cancel/",
+        OrganiserEventCancelView.as_view(),
+        name="organiser-event-cancel",
+    ),
+    path(
+        "organiser/events/<int:pk>/ticket-categories/",
+        OrganiserTicketCategoryListCreateView.as_view(),
+        name="organiser-event-ticket-categories",
+    ),
+    path(
+        "organiser/events/<int:pk>/generate-seats/",
+        OrganiserGenerateEventSeatsView.as_view(),
+        name="organiser-event-generate-seats",
+    ),
+    path(
+        "organiser/events/<int:pk>/seats/",
+        OrganiserEventSeatListView.as_view(),
+        name="organiser-event-seats",
+    ),
+    path(
+        "organiser/events/<int:pk>/seats/<int:event_seat_id>/",
+        OrganiserEventSeatUpdateView.as_view(),
+        name="organiser-event-seat-update",
+    ),
+    path(
+        "organiser/events/<int:pk>/staff/",
+        OrganiserEventStaffListCreateView.as_view(),
+        name="organiser-event-staff",
+    ),
+    path(
+        "organiser/staff/",
+        OrganiserStaffLookupView.as_view(),
+        name="organiser-staff-lookup",
+    ),
+    path(
+        "organiser/events/<int:pk>/staff/<int:staff_id>/",
+        OrganiserEventStaffDeleteView.as_view(),
+        name="organiser-event-staff-delete",
+    ),
+    path(
+        "organiser/events/<int:pk>/",
+        OrganiserEventDetailView.as_view(),
+        name="organiser-event-detail",
+    ),
+    path(
+        "organiser/ticket-categories/<int:pk>/",
+        OrganiserTicketCategoryDetailView.as_view(),
+        name="organiser-ticket-category-detail",
+    ),
+]
