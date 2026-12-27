@@ -1,0 +1,2 @@
+"""Payment database migrations."""
+
