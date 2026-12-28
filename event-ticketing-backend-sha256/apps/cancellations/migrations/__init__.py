@@ -1,0 +1,2 @@
+"""Cancellation database migrations."""
+
