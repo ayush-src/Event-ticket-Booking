@@ -1,1 +1,0 @@
-"""Payment app tests."""

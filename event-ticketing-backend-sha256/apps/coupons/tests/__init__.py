@@ -1,1 +1,0 @@
-"""Coupon app tests."""

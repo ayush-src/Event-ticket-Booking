@@ -1,1 +1,0 @@
-"""Cancellation app tests."""

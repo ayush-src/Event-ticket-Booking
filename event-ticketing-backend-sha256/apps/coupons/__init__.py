@@ -1,1 +1,0 @@
-"""Coupon management app."""

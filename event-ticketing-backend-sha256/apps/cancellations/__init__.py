@@ -1,1 +1,0 @@
-"""Cancellation management app."""

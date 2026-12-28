@@ -1,2 +1,0 @@
-"""Venue database migrations."""
-

@@ -1,1 +1,0 @@
-"""Venue management app."""

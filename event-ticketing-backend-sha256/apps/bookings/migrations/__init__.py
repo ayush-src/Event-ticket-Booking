@@ -1,2 +1,0 @@
-"""Booking database migrations."""
-
